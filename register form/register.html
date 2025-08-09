@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Register form</title>
+    <style>
+        body {
+            background-color: rgb(248, 237, 237);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        label {
+            font-size: x-large;
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        input {
+            width: 80%;
+            padding: 6px;
+            margin-top: 5px;
+            border-radius: 2px;
+        }
+
+        .main {
+            background-color: rgb(198, 226, 255);
+            padding: 20px;
+            border-radius: 4px;
+            width: 50%;
+            margin: auto;
+            box-shadow: 10px rgb(220, 211, 211);
+
+        }
+
+        button {
+            background-color: rgb(6, 6, 252);
+            font-size: larger;
+            padding: 5px;
+            color: rgb(250, 253, 255);
+            width: 50%;
+            border: none;
+            border-radius: 8px;
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <div class="main">
+            <h1 style="text-align: center;">Register form</h1>
+            <form onsubmit="return enter()" name="doc">
+
+
+                <label>First name </label>
+                <input type="text" placeholder="Enter your first name" id="fn" />
+                <label>Last name</label>
+                <input type="text" placeholder="Enter your last name" id="ln" />
+                <label>D.O.B</label>
+                <input type="date" placeholder="Enter your date of birth" id="d" />
+                <label>Mobile number</label>
+                <input type="tel" pattern="[0-9]{10}" placeholder="Enter your mobnumber" id="no" />
+                <label>Username</label>
+                <input type="text" placeholder="Enter your username" id="us" />
+                <label>Password</label>
+                <input type="password" placeholder="enter password" id="pw" />
+                <label>Confirm password</label>
+                <input type="password" placeholder="enter password" id="cw" />
+                <br><br>
+
+                <div>
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+
+    </center>
+    <script>
+        function enter() {
+            var u = document.getElementById("fn").value;
+            if (u == "") {
+                alert("Enter your firstname");
+                return false;
+
+            }
+            var ua = document.getElementById("ln").value;
+            if (ua == "") {
+                alert("Enter your lastname");
+                return false;
+
+            }
+            var ue = document.getElementById("d").value;
+            if (ue == "") {
+                alert("Enter your date of birth");
+                return false;
+
+            }
+            var ui = document.getElementById("no").value;
+            if (ui == "" || !/^[0-9]{10}$/.test(ui)) {
+                alert("Enter your phone number");
+                return false;
+            }
+
+            let uj = document.getElementById("us").value;
+            if (uj === "") {
+                alert("Enter your user name");
+                return false;
+            }
+            let uu = document.getElementById("pw").value;
+            if (uu === "") {
+                alert("Enter your password");
+                return false;
+            }
+            var ul = document.getElementById("cw").value;
+            if (ul === "") {
+                alert("Enter your cofirm password");
+                return false;
+            }
+            if (uu != ul) {
+                alert("password not match");
+                return false;
+            }
+
+
+            if (u != "" && ua != "" && ue != "" && ui != "" && uj != "" && uu != "" && ul != "") {
+                alert("register success");
+            }
+
+            localStorage.setItem("uj", uj);
+            localStorage.setItem("uu", uu);
+            window.location.href = "login.html";
+            return false;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+        <title>Application form</title>
+            <style>
+        h1{
+            background-color: rgb(231, 139, 228);
+            font-size: 80px;
+            margin-top: auto;
+            border-radius: 4%;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            
+         }
+        label{
+            font-size: x-large;
+            width: 50%;
+            display: block;
+            padding: auto;
+            text-align: left;
+            margin-top: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        input {
+            border-radius: 4%;
+            width: 80%;
+            padding: 5px;
+            margin-top: auto;
+
+
+         }
+        button{
+            background-color: rgb(77, 77, 255);
+            font-size: larger;
+            border: 50%;
+            margin: auto;
+            padding: 5px;
+            color: aliceblue;
+            width: 50%;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .main {
+            width:300px;
+            text-align: center;
+        
+            padding: 30px;
+            height: 400px;
+            background-color: #bde6f5;
+            border: 1px;
+            border-color: black;
+            border-radius: 4%;
+
+        }
+         body{
+            background-color: rgb(252, 217, 247);
+        }
+
+    </style>
+    </head>
+    <body>
+        <center>
+            
+        <form action="a.html" name="doc" onsubmit="return enter()">
+            <h1>Login form</h1>
+            <br>
+            <br>
+             <div class="main">
+            <label>Username</label><br>
+            <input type="text" placeholder="enter Username" id="un"/>
+            <br>
+            <br>
+            <label>Password</label><br>
+            <input type="text" placeholder="enter Password" id="pw"/>
+            <br>
+            <br>
+    
+            <button type="submit">Submit</button>
+            <br><br>
+            <a href="d.html">forgot password?</a>
+        </form>
+        
+    </div>
+    </center>
+    <script>
+        function enter(){ 
+        const enteredUsername=document.getElementById("un").value;
+        if(enteredUsername==""){
+            alert("enter username");
+            
+        }
+        const enteredPassword=document.getElementById("pw").value;
+        if(enteredPassword==""){
+            alert("enter password");
+            return false;
+        }
+         const savedUsername=localStorage.getItem("uj");
+         const savedPassword=localStorage.getItem("uu");
+         if(enteredUsername===savedUsername&&enteredPassword===savedPassword)
+         
+         {
+            alert("validation success");
+            window.location.href="thank.html";
+            return false;
+         }
+         else {
+            alert("pls enter correct Username and password");
+            return false;
+         }
+         
+         
+         
+        }
+        
+    </script>
+    </body>
+    
+    
+</html>
